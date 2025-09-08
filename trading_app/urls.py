@@ -1,4 +1,5 @@
 from django.urls import path
+from django.contrib.auth import views as auth_views
 from . import views
 
 urlpatterns = [
@@ -14,10 +15,24 @@ urlpatterns = [
     # Blog detail page
     path("blog/<int:blog_id>/", views.blog_detail, name="blog_detail"),
 
-    # Auth pages
+    # ✅ Auth pages
     path("login/", views.login_view, name="login"),
     path("register/", views.register_view, name="register"),
-    path("forgot-password/", views.forgot_password_view, name="forgot_password"),
+    path("logout/", views.logout_view, name="logout"),
+
+    # ✅ Password reset flow (Django built-in)
+    path("forgot-password/", 
+         auth_views.PasswordResetView.as_view(template_name="trading_app/forgot_password.html"), 
+         name="forgot_password"),
+    path("password-reset-done/", 
+         auth_views.PasswordResetDoneView.as_view(template_name="trading_app/password_reset_done.html"), 
+         name="password_reset_done"),
+    path("password-reset-confirm/<uidb64>/<token>/", 
+         auth_views.PasswordResetConfirmView.as_view(template_name="trading_app/password_reset_confirm.html"), 
+         name="password_reset_confirm"),
+    path("password-reset-complete/", 
+         auth_views.PasswordResetCompleteView.as_view(template_name="trading_app/password_reset_complete.html"), 
+         name="password_reset_complete"),
 
     # Partner Program (OTP flow)
     path("partner/", views.partner, name="partner"),  

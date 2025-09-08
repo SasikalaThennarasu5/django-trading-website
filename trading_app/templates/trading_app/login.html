@@ -18,22 +18,21 @@
       <div class="card p-4" style="background-color:#070c0e; border:none;">
         <h3 class="text-center mb-4" style="color:#bafd02;">Login</h3>
         
-        <form>
-          <!-- Email -->
-          <div class="mb-3">
-            <label for="email" class="form-label" style="color:#bafd02;">E-mail Id</label>
-            <input type="email" class="form-control rounded-pill" id="email" placeholder="Enter email">
-          </div>
-
-          <!-- Password -->
-          <div class="mb-3">
-            <label for="password" class="form-label" style="color:#bafd02;">Password</label>
-            <input type="password" class="form-control rounded-pill" id="password" placeholder="Enter password">
-          </div>
+        <form method="post" novalidate>
+          {% csrf_token %}
+          {% for field in form %}
+            <div class="mb-3">
+              <label class="form-label" style="color:#bafd02;">{{ field.label }}</label>
+              {{ field }}
+              {% if field.errors %}
+                <div class="text-danger small">{{ field.errors|striptags }}</div>
+              {% endif %}
+            </div>
+          {% endfor %}
 
           <!-- Forgot password -->
           <div class="text-end mb-3">
-            <a href="#" class="text-decoration-none" style="color:#bafd02;">Forgot Your Password?</a>
+            <a href="{% url 'forgot_password' %}" class="text-decoration-none" style="color:#bafd02;">Forgot Your Password?</a>
           </div>
 
           <!-- Login Button -->
@@ -50,4 +49,13 @@
     </div>
   </div>
 </div>
+
+<!-- Fix field styling -->
+<style>
+  input {
+    background-color: #fff !important;
+    border-radius: 50px !important;
+    padding: 10px 15px;
+  }
+</style>
 {% endblock %}

@@ -18,36 +18,17 @@
       <div class="card p-4" style="background-color:#070c0e; border:none;">
         <h3 class="text-center mb-4" style="color:#bafd02;">Register</h3>
         
-        <form>
-          <!-- Name -->
-          <div class="mb-3">
-            <label class="form-label" style="color:#bafd02;">Name</label>
-            <input type="text" class="form-control rounded-pill" placeholder="Enter your name">
-          </div>
-
-          <!-- Mobile -->
-          <div class="mb-3">
-            <label class="form-label" style="color:#bafd02;">Mobile No</label>
-            <input type="text" class="form-control rounded-pill" placeholder="Enter mobile number">
-          </div>
-
-          <!-- Email -->
-          <div class="mb-3">
-            <label class="form-label" style="color:#bafd02;">E-mail Id</label>
-            <input type="email" class="form-control rounded-pill" placeholder="Enter email">
-          </div>
-
-          <!-- Password -->
-          <div class="mb-3">
-            <label class="form-label" style="color:#bafd02;">Password</label>
-            <input type="password" class="form-control rounded-pill" placeholder="Enter password">
-          </div>
-
-          <!-- Confirm Password -->
-          <div class="mb-3">
-            <label class="form-label" style="color:#bafd02;">Confirm Password</label>
-            <input type="password" class="form-control rounded-pill" placeholder="Confirm password">
-          </div>
+        <form method="post" novalidate>
+          {% csrf_token %}
+          {% for field in form %}
+            <div class="mb-3">
+              <label class="form-label" style="color:#bafd02;">{{ field.label }}</label>
+              {{ field }}
+              {% if field.errors %}
+                <div class="text-danger small">{{ field.errors|striptags }}</div>
+              {% endif %}
+            </div>
+          {% endfor %}
 
           <!-- Register Button -->
           <div class="d-grid mb-3">
@@ -64,4 +45,13 @@
     </div>
   </div>
 </div>
+
+<!-- Fix field styling -->
+<style>
+  input {
+    background-color: #fff !important;
+    border-radius: 50px !important;
+    padding: 10px 15px;
+  }
+</style>
 {% endblock %}
